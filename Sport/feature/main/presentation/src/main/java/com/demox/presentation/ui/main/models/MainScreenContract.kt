@@ -1,5 +1,8 @@
 package com.demox.presentation.ui.main.models
 
+import com.demox.presentation.models.IntervalData
+import kotlinx.serialization.Serializable
+
 
 class MainScreenContract {
     data class State(
@@ -10,6 +13,13 @@ class MainScreenContract {
     )
 
     sealed class Effect {
+        @Serializable
+        data class OpenTraining(
+            val intervals: List<IntervalData>,
+            val timerId: Int,
+            val title: String,
+            val totalTime: Int
+        ): Effect()
 
     }
 
@@ -34,6 +44,11 @@ class MainScreenContract {
             val searchText: String
         ): Event()
 
-
+        class OpenTrainingScreen(
+            val intervals: List<IntervalData>,
+            val timerId: Int,
+            val title: String,
+            val totalTime: Int
+        ): Event()
     }
 }
